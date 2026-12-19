@@ -37,7 +37,7 @@ SOCKADDR_IN CreateClientSinForServ(){
     SOCKADDR_IN sin;
     sin.sin_addr.s_addr = INADDR_ANY;   // inet_addr(SIN_ADDR);
     sin.sin_family = SIN_FAMILY;
-    sin.sin_port = htons(4149);
+    sin.sin_port = htons(80);
     return sin;
 }
 
@@ -331,6 +331,7 @@ char *ProcessResponseData(response_t response, char *buffer){
     for(int i = len; i < len + response->body_length; i++){
         buffer[i] = response->body[i - len];
     }
+    buffer[len + response->body_length - 1] = ' ';
     response->total_length = len + response->body_length;
     
     return buffer;
